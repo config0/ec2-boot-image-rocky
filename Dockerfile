@@ -3,7 +3,7 @@
 
 ARG RELEASE
 FROM rockylinux/rockylinux:${RELEASE}
-LABEL org.opencontainers.image.source=https://github.com/gear2000/ec2-boot-image-rocky
+LABEL org.opencontainers.image.source=https://github.com/config0/ec2-boot-image-rocky
 # dracut-config-generic makes dracut build an initrd that is not host-specific (hostonly="no").
 RUN dnf install -y --setopt=install_weak_deps=False \
       kernel-core dracut-config-generic systemd NetworkManager e2fsprogs sudo chrony \

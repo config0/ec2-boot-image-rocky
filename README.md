@@ -23,7 +23,7 @@ Both come from the one Dockerfile. The build argument `RELEASE` is the major rel
 ## The stage 1 images
 
 A stage 1 image is a small memory OS built from the image of the same tag by the recipe in
-[ec2-install-boot](https://github.com/gear2000/ec2-install-boot): the same kernel, systemd,
+[ec2-install-boot](https://github.com/config0/ec2-install-boot): the same kernel, systemd,
 NetworkManager, chrony and the small part of the ec2-install-boot CLI. It has no SSM agent, no sudo, no
 dnf and no install code. It is an image `FROM scratch` with three files: `stage1-vmlinuz`,
 `stage1-initrd.img` and `stage1.sha256`.
@@ -40,7 +40,7 @@ then runs on the kernel of stage 1. That is why stage 1 and stage 2 come from th
 root=LABEL=TARGET_ROOT ro console=ttyS0 selinux=0
 ```
 
-To add your own packages or units on top of these images, follow [Own images](https://github.com/gear2000/ec2-install-boot/blob/main/docs/own-images.md) in ec2-install-boot.
+To add your own packages or units on top of these images, follow [Own images](https://github.com/config0/ec2-install-boot/blob/main/docs/own-images.md) in ec2-install-boot.
 
 SELinux is off through `selinux=0`. The image has no SELinux policy and no `/etc/selinux/config`, so its
 files need no labels.
